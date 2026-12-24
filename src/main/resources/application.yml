@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: spring-ai-chat
+  ai:
+    model:
+      chat: deepseek
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY}
+      chat:
+        base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+        model: deepseek-flash
+        thinking:
+          type: disabled
+    retry:
+      max-attempts: 1
+  mvc:
+    async:
+      request-timeout: 90s
+
+server:
+  address: 127.0.0.1
+  port: 8080
